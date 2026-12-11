@@ -5,245 +5,466 @@
 <meta charset="utf-8">
 <title>How Does Depop Know What You Like? A Platform Autopsy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
-:root{
---bg:#eceaf4;
---paper:#fbfaff;
---ink:#1c1b2e;
---mute:#575470;
---red:#d62f3a;
---line:#c9c6dc;
---head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
---body:"Newsreader",Georgia,"Times New Roman",serif;
-box-sizing:border-box;
-padding-top:env(safe-area-inset-top,0px);
-padding-bottom:env(safe-area-inset-bottom,0px)
+:root {
+  --bg:#eceaf4;
+  --paper:#fbfaff;
+  --ink:#1c1b2e;
+  --mute:#575470;
+  --red:#d62f3a;
+  --line:#c9c6dc;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
 }
 
-@media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){
---bg:#14131f;
---paper:#1d1c2c;
---ink:#ecebf5;
---mute:#a9a6c4;
---red:#ff6670;
---line:#37354f;
-}
-}
-
-:root[data-theme="dark"]{
---bg:#14131f;
---paper:#1d1c2c;
---ink:#ecebf5;
---mute:#a9a6c4;
---red:#ff6670;
---line:#37354f;
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#14131f;
+    --paper:#1d1c2c;
+    --ink:#ecebf5;
+    --mute:#a9a6c4;
+    --red:#ff6670;
+    --line:#37354f;
+  }
 }
 
-html{
-scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px));
-scroll-behavior:smooth
+:root[data-theme="dark"] {
+  --bg:#14131f;
+  --paper:#1d1c2c;
+  --ink:#ecebf5;
+  --mute:#a9a6c4;
+  --red:#ff6670;
+  --line:#37354f;
 }
 
-*{box-sizing:border-box}
+* { box-sizing:border-box; }
 
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:1.15rem/1.65 var(--body)
+html {
+  scroll-padding-top:4rem;
+  scroll-behavior:smooth;
 }
 
-nav{
-position:sticky;
-top:env(safe-area-inset-top,0px);
-z-index:5;
-background:var(--bg);
-border-bottom:1px solid var(--line);
-display:flex;
-gap:1.25rem;
-padding:.8rem 1.25rem;
-overflow-x:auto;
-font:600 .95rem var(--head)
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:1.15rem/1.65 var(--body);
 }
 
-body::before{
-content:"";
-position:fixed;
-inset:0 0 auto;
-height:env(safe-area-inset-top,0px);
-background:var(--bg);
-z-index:10
+body::before {
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--bg);
+  z-index:10;
 }
 
-nav a{
-color:var(--ink);
-text-decoration:none;
-white-space:nowrap
+nav {
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:5;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  gap:1.25rem;
+  padding:.8rem 1.25rem;
+  overflow-x:auto;
+  font:600 .95rem var(--head);
 }
 
-nav a:hover,nav a:focus-visible{
-color:var(--red);
-outline:none;
-text-decoration:underline
+nav a {
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
 }
 
-main{
-max-width:46rem;
-margin:0 auto;
-padding:0 1.25rem 4rem
+nav a:hover,
+nav a:focus-visible {
+  color:var(--red);
+  outline:none;
+  text-decoration:underline;
 }
 
-.hero{
-padding:3rem 0 2rem;
-display:flex;
-justify-content:center
+main {
+  max-width:46rem;
+  margin:0 auto;
+  padding:0 1.25rem 4rem;
 }
 
-.tag{
-position:relative;
-background:var(--paper);
-border:2px solid var(--ink);
-border-radius:.5rem .5rem .5rem 2.5rem;
-padding:3.2rem 1.6rem 1.6rem;
-max-width:34rem;
-transform:rotate(-1.2deg)
+.hero {
+  padding:3rem 0 2rem;
+  display:flex;
+  justify-content:center;
 }
 
-.tag::before{
-content:"";
-position:absolute;
-top:1rem;
-left:1.1rem;
-width:1.1rem;
-height:1.1rem;
-border:2px solid var(--ink);
-border-radius:50%;
-background:var(--bg)
+.tag {
+  position:relative;
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:.5rem .5rem .5rem 2.5rem;
+  padding:3.2rem 1.6rem 1.6rem;
+  max-width:34rem;
+  transform:rotate(-1.2deg);
 }
 
-.tag::after{
-content:"";
-position:absolute;
-top:1.55rem;
-left:2.2rem;
-width:9rem;
-border-top:2px dashed var(--red)
+.tag::before {
+  content:"";
+  position:absolute;
+  top:1rem;
+  left:1.1rem;
+  width:1.1rem;
+  height:1.1rem;
+  border:2px solid var(--ink);
+  border-radius:50%;
+  background:var(--bg);
 }
 
-h1{
-font:800 clamp(2rem,6vw,3rem)/1.05 var(--head);
-margin:0 0 1rem;
-letter-spacing:-.02em
+.tag::after {
+  content:"";
+  position:absolute;
+  top:1.55rem;
+  left:2.2rem;
+  width:9rem;
+  border-top:2px dashed var(--red);
 }
 
-.tag p{
-margin:.4rem 0;
-color:var(--mute);
-font-size:1.05rem
+h1 {
+  font:800 clamp(2rem,6vw,3rem)/1.05 var(--head);
+  margin:0 0 1rem;
+  letter-spacing:-.02em;
 }
 
-h2{
-font:800 clamp(1.6rem,4.5vw,2.2rem)/1.1 var(--head);
-margin:0 0 .4rem;
-letter-spacing:-.01em
+.tag p {
+  margin:.4rem 0;
+  color:var(--mute);
+  font-size:1.05rem;
 }
 
-h3{
-font:700 1.1rem var(--head);
-margin:1.6rem 0 .3rem
+h2 {
+  font:800 clamp(1.6rem,4.5vw,2.2rem)/1.1 var(--head);
+  margin:0 0 .4rem;
+  letter-spacing:-.01em;
 }
 
-section{
-padding:2.5rem 0 1rem;
-border-top:1px solid var(--line)
+h3 {
+  font:700 1.1rem var(--head);
+  margin:1.6rem 0 .3rem;
 }
 
-.lens{
-font:500 .95rem var(--head);
-color:var(--red);
-margin:0 0 1rem
+section {
+  padding:2.5rem 0 1rem;
+  border-top:1px solid var(--line);
 }
 
-.stats{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:1rem;
-margin:1rem 0
+.lens {
+  font:500 .95rem var(--head);
+  color:var(--red);
+  margin:0 0 1rem;
 }
 
-.stat{
-border-left:4px solid var(--red);
-padding-left:.9rem
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin:1rem 0;
 }
 
-.stat b{
-display:block;
-font:800 2.4rem/1 var(--head)
+.stat {
+  border-left:4px solid var(--red);
+  padding-left:.9rem;
 }
 
-.stat span{
-font-size:.98rem;
-color:var(--mute)
+.stat b {
+  display:block;
+  font:800 2.4rem/1 var(--head);
 }
 
-ul{padding-left:1.2rem}
-li{margin:.35rem 0}
-
-.wrap{overflow-x:auto}
-
-table{
-border-collapse:collapse;
-width:100%;
-font-size:1rem;
-min-width:30rem
+.stat span {
+  font-size:.98rem;
+  color:var(--mute);
 }
 
-th,td{
-text-align:left;
-padding:.55rem .6rem;
-border-bottom:1px solid var(--line);
-vertical-align:top
+ul { padding-left:1.2rem; }
+li { margin:.35rem 0; }
+
+.wrap { overflow-x:auto; }
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:1rem;
+  min-width:30rem;
 }
 
-th{font-family:var(--head)}
-a{color:var(--red)}
-
-.callout{
-border:1px solid var(--line);
-background:var(--paper);
-padding:1rem 1.1rem;
-border-radius:.5rem;
-margin:1.2rem 0
+th,td {
+  text-align:left;
+  padding:.55rem .6rem;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
 }
 
-.question{
-font:700 1.05rem var(--head);
-border-left:4px solid var(--red);
-padding:.35rem 0 .35rem .9rem;
-margin:1.2rem 0
+th { font-family:var(--head); }
+a { color:var(--red); }
+
+.callout {
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:1rem 1.1rem;
+  border-radius:.5rem;
+  margin:1.2rem 0;
 }
 
-.small{
-font-size:.98rem;
-color:var(--mute)
+.question {
+  font:700 1.05rem var(--head);
+  border-left:4px solid var(--red);
+  padding:.35rem 0 .35rem .9rem;
+  margin:1.2rem 0;
 }
 
-footer{
-font-size:.95rem;
-color:var(--mute);
-padding:2rem 0
+.small {
+  font-size:.98rem;
+  color:var(--mute);
 }
 
-@media (max-width:30rem){
-.stats{grid-template-columns:1fr}
+footer {
+  font-size:.95rem;
+  color:var(--mute);
+  padding:2rem 0;
 }
 
-@media (prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
+/* INTERACTIVE CURTAIN REVEAL */
+
+.curtain-reveal {
+  margin:70px auto;
+  max-width:1000px;
+  padding:20px 0;
+  color:var(--ink);
+  font-family:var(--head);
+  border-top:1px solid var(--line);
+}
+
+.reveal-heading {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.reveal-label {
+  color:var(--red);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.reveal-heading h2 {
+  font-family:var(--body);
+  font-size:clamp(30px,5vw,42px);
+  margin:10px 0;
+}
+
+.reveal-heading p {
+  color:var(--mute);
+  font-size:1rem;
+}
+
+.reveal-container {
+  position:relative;
+  height:440px;
+  overflow:hidden;
+  border-radius:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  isolation:isolate;
+}
+
+.rack-content {
+  position:absolute;
+  inset:0;
+  padding:25px;
+  text-align:center;
+  background:var(--paper);
+}
+
+.rack-content h3 {
+  font-family:var(--body);
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.rack-content p {
+  color:var(--mute);
+  font-size:14px;
+}
+
+.clothing-rack {
+  position:relative;
+  width:min(420px,90%);
+  height:190px;
+  margin:25px auto 15px;
+}
+
+.rack-bar {
+  position:absolute;
+  top:15px;
+  left:5%;
+  width:90%;
+  height:7px;
+  background:var(--ink);
+  border-radius:10px;
+}
+
+.hanger {
+  position:absolute;
+  top:20px;
+  width:65px;
+  height:145px;
+}
+
+.hanger1 { left:7%; }
+.hanger2 { left:25%; }
+.hanger3 { left:43%; }
+.hanger4 { left:61%; }
+.hanger5 { left:79%; }
+
+.hanger-hook {
+  width:13px;
+  height:20px;
+  border:3px solid var(--mute);
+  border-bottom:none;
+  border-radius:12px 12px 0 0;
+  margin:0 auto;
+}
+
+.shirt {
+  height:110px;
+  width:65px;
+  clip-path:polygon(
+    25% 0,0 18%,13% 37%,23% 30%,
+    23% 100%,77% 100%,77% 30%,
+    87% 37%,100% 18%,75% 0,62% 8%,38% 8%
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+}
+
+.shirt1 { background:#d9c8f1; color:#4935b8; }
+.shirt2 { background:#f4b8bd; color:#d62f3a; }
+.shirt3 { background:#f5d78c; color:#8a6418; }
+.shirt4 { background:#b9d9ce; color:#28765a; }
+.shirt5 { background:#c5c7e9; color:#4935b8; }
+
+.reveal-factors {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.reveal-factors div {
+  background:var(--bg);
+  color:var(--ink);
+  padding:9px 13px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.reveal-factors strong {
+  color:var(--red);
+  margin-right:6px;
+}
+
+#curtainCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:crosshair;
+  touch-action:none;
+  z-index:2;
+}
+
+.scratch-instruction {
+  position:absolute;
+  z-index:3;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  pointer-events:none;
+  text-shadow:0 2px 8px #6b1d36;
+  width:90%;
+}
+
+.scratch-instruction span {
+  display:block;
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.scratch-instruction strong {
+  display:block;
+  font-size:17px;
+  letter-spacing:2px;
+}
+
+.scratch-instruction small {
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+}
+
+.reveal-button {
+  display:block;
+  margin:20px auto 0;
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:var(--red);
+  color:white;
+  font-family:var(--head);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+
+.reveal-button:hover {
+  background:#a91f2b;
+  transform:translateY(-2px);
+}
+
+.reveal-button:focus-visible {
+  outline:3px solid var(--ink);
+  outline-offset:4px;
+}
+
+@media(max-width:600px) {
+  .stats { grid-template-columns:1fr; }
+
+  .reveal-container { height:460px; }
+
+  .rack-content { padding:20px 10px; }
+
+  .rack-content h3 { font-size:22px; }
+
+  .reveal-factors { gap:6px; }
+
+  .reveal-factors div {
+    font-size:10px;
+    padding:8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .reveal-button { transition:none; }
 }
 </style>
 </head>
@@ -278,7 +499,6 @@ html{scroll-behavior:auto}
 <b>63%</b>
 <span>of Gen Z say they have bought clothing or accessories secondhand, versus 47% of U.S. adults (Harris Poll, Feb 2024).</span>
 </div>
-
 <div class="stat">
 <b>42%</b>
 <span>of Gen Z secondhand buyers did so in the past year to find unique items (same poll).</span>
@@ -365,6 +585,73 @@ html{scroll-behavior:auto}
 <div class="question">Does Depop help users discover new styles, or does it mainly reinforce the styles they already interact with?</div>
 </section>
 
+<!-- INTERACTIVE CURTAIN SECTION -->
+
+<section class="curtain-reveal" id="curtain">
+<div class="reveal-heading">
+<p class="reveal-label">BEHIND THE FEED</p>
+<h2>What's hiding behind your Depop feed?</h2>
+<p>Scratch the curtain to uncover how Depop decides what you see.</p>
+</div>
+
+<div class="reveal-container" id="revealContainer">
+
+<div class="rack-content">
+<h3>Behind every listing is an algorithm.</h3>
+<p>Depop uses different signals to decide which items appear in your feed and search results.</p>
+
+<div class="clothing-rack">
+<div class="rack-bar"></div>
+
+<div class="hanger hanger1">
+<div class="hanger-hook"></div>
+<div class="shirt shirt1">✦</div>
+</div>
+
+<div class="hanger hanger2">
+<div class="hanger-hook"></div>
+<div class="shirt shirt2">♥</div>
+</div>
+
+<div class="hanger hanger3">
+<div class="hanger-hook"></div>
+<div class="shirt shirt3">✿</div>
+</div>
+
+<div class="hanger hanger4">
+<div class="hanger-hook"></div>
+<div class="shirt shirt4">★</div>
+</div>
+
+<div class="hanger hanger5">
+<div class="hanger-hook"></div>
+<div class="shirt shirt5">♡</div>
+</div>
+</div>
+
+<div class="reveal-factors">
+<div><strong>01</strong><span>Popularity</span></div>
+<div><strong>02</strong><span>Personalization</span></div>
+<div><strong>03</strong><span>Location</span></div>
+<div><strong>04</strong><span>Paid boosting</span></div>
+</div>
+</div>
+
+<canvas id="curtainCanvas" aria-label="Scratch this curtain to reveal the clothing rack underneath"></canvas>
+
+<div class="scratch-instruction" id="scratchInstruction">
+<span>✧</span>
+<strong>SCRATCH TO REVEAL</strong>
+<small>Drag your cursor or swipe to open</small>
+</div>
+
+</div>
+
+<button class="reveal-button" id="revealAll" type="button">
+Reveal everything →
+</button>
+</section>
+
 <section id="business">
 <h2>The business model</h2>
 <p class="lens">Lens 2: Business pressures &amp; infrastructure</p>
@@ -432,19 +719,21 @@ html{scroll-behavior:auto}
 <p>Location also matters. Because Depop mainly shows listings from the country selected in a user's preferences, two users searching the same term may not see identical sellers or products. This is one way a global marketplace can still provide locally shaped shopping experiences.</p>
 
 <h3>Connecting course readings</h3>
-<table class="wrap" style="min-width:0">
+<div class="wrap">
+<table style="min-width:0">
 <tr><th>Reading</th><th>How it applies to Depop</th></tr>
 <tr><td>Dal Yong Jin, platform imperialism and data colonialism</td><td>Browsing, liking, and buying create data that shapes recommendations and boosts. Who owns and profits from that data?</td></tr>
 <tr><td>Ramon Lobato, global media distribution</td><td>Depop shows local listings first. Does that make it a set of national markets rather than one global one?</td></tr>
 <tr><td>Sarah Wynn-Williams, corporate power and growth</td><td>How might growth and revenue priorities shape the design of a feature described as helping you discover items you’ll love? Her account of Facebook is a framework for analyzing corporate priorities, not direct evidence about Depop’s internal motives.</td></tr>
 </table>
+</div>
 </section>
 
 <section id="research">
 <h2>Primary research: what users experience</h2>
 <p class="lens">Testing the platform against its own explanations</p>
 
-<p>Depop's help pages explain how the company says its recommendation and ranking systems work. My own observations and interviews can help show how those systems appear in everyday use. This research should be collected directly rather than assumed from the policy documents.</p>
+<p>Depop's help pages explain how the company says its recommendation and ranking systems work. My own observations and interviews help show how those systems appear in everyday use.</p>
 
 <h3>Observation 1: Track personalized recommendations</h3>
 <ul>
@@ -458,8 +747,8 @@ html{scroll-behavior:auto}
 
 <h3>Observation 2: Compare search results</h3>
 <ul>
-<li>Search the same term, such as “vintage denim,” on different accounts if available.</li>
-<li>Capture the first page of results.</li>
+<li>Search the same term, such as “tank tops.”</li>
+<li>Capture the search results.</li>
 <li>Mark which listings are labeled as boosted.</li>
 <li>Compare the products, sellers, and placement of boosted listings.</li>
 </ul>
@@ -482,33 +771,62 @@ html{scroll-behavior:auto}
 <li>Do you think boosting gives some sellers an advantage?</li>
 </ul>
 
-<h3>Seller interview finding</h3>
-<div class="callout">
+<h3>Buyer interview findings</h3>
 
-<p><b>Seller Feedback</b></p>
-<p>The seller enjoys using Depop and likes how the platform is organized. However, they wish there were more ways to increase the visibility of their listings without having to pay for promotion. They feel that boosting listings is not worth the extra cost.</p>
+<div class="callout">
+<p><b>Buyer Feedback</b></p>
+<p>Across the five buyers interviewed, the most common response was that Depop is efficient and makes shopping convenient. However, buyers wished that shipping cost less because it can make purchases more expensive.</p>
 
 <h3>Key Insight</h3>
-<p>This shows that sellers can enjoy using Depop while still feeling frustrated with the cost of gaining visibility. Paid boosting may create an additional challenge for sellers who want their listings to reach more potential buyers.</p>
+<p>Buyers appreciate how easy it is to find items on Depop, but shipping costs can become a drawback when deciding whether to purchase something.</p>
 
-<h3>Connection to Business Pressures</h3>
-<p>Depop earns boosting fees from qualifying sales. From the seller's perspective, paying for extra visibility may not feel worthwhile, especially when they would prefer more opportunities to reach buyers without spending additional money.</p>
-
+<h3>Connection to the Business Model</h3>
+<p>Shipping is another cost buyers have to consider beyond the listed price of an item. Even when users find something they like, additional costs can affect their decision to complete a purchase.</p>
 </div>
 
-<p class="small"><b>Research note:</b> This section represents one seller interview. It is an individual perspective, not a claim about all Depop sellers.</p>
+<h3>Seller interview findings</h3>
+
+<div class="callout">
+<p><b>Seller Feedback</b></p>
+<p>Across the three sellers interviewed, the most common response was that Depop is easy to use and well organized. However, sellers wished that Depop did not take as much money from their sales.</p>
+
+<h3>Key Insight</h3>
+<p>Sellers enjoy the platform's organization and convenience, but the amount they keep from each sale is a concern. This shows that a platform can be easy to use while still creating frustrations around seller costs.</p>
+
+<h3>Connection to Business Pressures</h3>
+<p>Depop's fees affect how much money sellers receive from their sales. This connects to the platform's business model because the costs of using the marketplace can affect sellers' earnings.</p>
+</div>
 
 <h3>Research findings</h3>
+
 <div class="wrap">
 <table>
 <tr><th>Evidence</th><th>What I found</th></tr>
-<tr><td>Number of buyers interviewed</td><td>[Add number, or state none]</td></tr>
-<tr><td>Number of sellers interviewed</td><td>1</td></tr>
-<tr><td>Seller's response</td><td>Enjoys Depop's organization but feels paid boosting is not worth the extra cost.</td></tr>
-<tr><td>Boosted listings counted</td><td>[Add count and search term, if observed]</td></tr>
-<tr><td>Recommendation changes</td><td>[Add what changed, if observed]</td></tr>
+<tr><td>Number of buyers interviewed</td><td>5</td></tr>
+<tr><td>Number of sellers interviewed</td><td>3</td></tr>
+<tr><td>Most common buyer response</td><td>Depop is efficient, but buyers wish shipping cost less.</td></tr>
+<tr><td>Most common seller response</td><td>Depop is easy to use, but sellers wish the platform took less money from their sales.</td></tr>
+<tr><td>Boosted listings counted</td><td>9 listings for the search term "tank tops."</td></tr>
 </table>
 </div>
+
+<h3>What the findings show</h3>
+
+<div class="callout">
+<p><b>Buyer insight</b></p>
+<p>Buyers generally find Depop efficient and convenient, but shipping costs are a common concern.</p>
+
+<p><b>Seller insight</b></p>
+<p>Sellers find Depop easy to use, but they are frustrated by how much money they lose from each sale.</p>
+
+<p><b>Visibility insight</b></p>
+<p>During my search for "tank tops," I counted nine boosted listings. This shows that paid placements were present in the results I observed.</p>
+
+<p><b>Overall takeaway</b></p>
+<p>Both buyers and sellers enjoy using Depop, but costs are a concern for both groups. Buyers focus on shipping expenses, while sellers focus on the money they keep from sales. The nine boosted listings also show how paid promotion appears in product discovery.</p>
+</div>
+
+<p class="small"><b>Research note:</b> These findings represent five buyer interviews, three seller interviews, and one search observation. They reflect this small sample and should not be treated as the experiences of every Depop user.</p>
 </section>
 
 <section id="connections">
@@ -519,8 +837,11 @@ html{scroll-behavior:auto}
 
 <div class="callout">
 <p><b>Policy &amp; design:</b> User activity, listing information, popularity, and location help determine recommendations and search rankings.</p>
+
 <p><b>Business pressures:</b> Boosted Listings give sellers an additional way to gain exposure and generate fees for Depop when qualifying sales happen.</p>
+
 <p><b>Cultural norms:</b> Recommendations, search terms, and popularity can influence which styles users encounter and which sellers have opportunities to be discovered.</p>
+
 <p><b>Overall:</b> Depop's visibility system connects user data, commercial interests, and fashion discovery.</p>
 </div>
 
@@ -575,25 +896,193 @@ html{scroll-behavior:auto}
 <p class="lens">Primary and course sources</p>
 
 <ul>
-<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9422984899985">Depop Help Centre: How Depop ranks search results and recommends listings</a></li>
-<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy">Depop Help Centre: Boosted Listings Policy (effective 23 March 2026)</a></li>
-<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/360001791127">Depop Help Centre: Seller fees and charges</a></li>
-<li><a href="https://blog.depop.com/articles/boosted-listings-on-depop">Depop blog: Boosted Listings on Depop (launch post)</a></li>
-<li><a href="https://partnerapi.depop.com/api-docs/concepts/boosting/">Depop Partner API: Boosting</a></li>
-<li><a href="https://techcrunch.com/2026/02/18/etsy-sells-secondhand-clothing-marketplace-depop-to-ebay-for-1-2b/">TechCrunch: Etsy sells Depop to eBay for $1.2B (February 2026)</a></li>
-<li><a href="https://news.depop.com/ebay-completes-acquisition-of-depop/">Depop newsroom: eBay completes acquisition of Depop (July 30, 2026)</a></li>
-<li><a href="https://fashionunited.com/news/business/ebay-completes-1-4-billion-dollar-depop-acquisition/2026073073828">FashionUnited: eBay completes $1.4 billion Depop acquisition</a></li>
-<li><a href="https://www.retailgazette.co.uk/blog/2026/07/depop-1-2bn-platform/">Retail Gazette: Depop, from tech incubator to $1.2bn platform</a></li>
-<li><a href="https://theharrispoll.com/?p=18297">The Harris Poll: Gen Z and secondhand clothing (Feb 2024 poll)</a></li>
+<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9422984899985" target="_blank" rel="noopener">Depop Help Centre: How Depop ranks search results and recommends listings</a></li>
+
+<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy" target="_blank" rel="noopener">Depop Help Centre: Boosted Listings Policy (effective 23 March 2026)</a></li>
+
+<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/360001791127" target="_blank" rel="noopener">Depop Help Centre: Seller fees and charges</a></li>
+
+<li><a href="https://blog.depop.com/articles/boosted-listings-on-depop" target="_blank" rel="noopener">Depop blog: Boosted Listings on Depop (launch post)</a></li>
+
+<li><a href="https://partnerapi.depop.com/api-docs/concepts/boosting/" target="_blank" rel="noopener">Depop Partner API: Boosting</a></li>
+
+<li><a href="https://techcrunch.com/2026/02/18/etsy-sells-secondhand-clothing-marketplace-depop-to-ebay-for-1-2b/" target="_blank" rel="noopener">TechCrunch: Etsy sells Depop to eBay for $1.2B (February 2026)</a></li>
+
+<li><a href="https://news.depop.com/ebay-completes-acquisition-of-depop/" target="_blank" rel="noopener">Depop newsroom: eBay completes acquisition of Depop (July 30, 2026)</a></li>
+
+<li><a href="https://fashionunited.com/news/business/ebay-completes-1-4-billion-dollar-depop-acquisition/2026073073828" target="_blank" rel="noopener">FashionUnited: eBay completes $1.4 billion Depop acquisition</a></li>
+
+<li><a href="https://www.retailgazette.co.uk/blog/2026/07/depop-1-2bn-platform/" target="_blank" rel="noopener">Retail Gazette: Depop, from tech incubator to $1.2bn platform</a></li>
+
+<li><a href="https://theharrispoll.com/?p=18297" target="_blank" rel="noopener">The Harris Poll: Gen Z and secondhand clothing (Feb 2024 poll)</a></li>
+
 <li>Jin, Dal Yong. Assigned course reading on platform imperialism and data colonialism. Add the exact title, publication details, and page numbers from the syllabus.</li>
+
 <li>Lobato, Ramon. <i>Netflix Nations: The Geography of Digital Distribution</i> (2019), or the specific assigned Lobato reading. Cite the version assigned in class.</li>
+
 <li>Wynn-Williams, Sarah. <i>Careless People: A Cautionary Tale of Power, Greed, and Lost Idealism</i> (2025), or the specific assigned excerpt. Cite the version assigned in class.</li>
-<li>Fourth course reading: add the assigned author, title, publication details, and page numbers. The project rubric recommends at least four course texts for the highest category.</li>
+
+<li>Fourth course reading: add the assigned author, title, publication details, and page numbers.</li>
 </ul>
 
 <p>Fee rates and policies were checked on December 10, 2026 and may change. Depop's product announcements and help pages are primary sources for what the company says its features do. They do not independently prove that boosting increases sales or that users feel pressured to pay. Those questions require user research.</p>
 </section>
 
+<footer>
+<p>Media Analyst Project · Depop Platform Autopsy</p>
+</footer>
+
 </main>
+
+<script>
+/* CURTAIN SCRATCH INTERACTION */
+
+const canvas = document.getElementById("curtainCanvas");
+const ctx = canvas.getContext("2d");
+const container = document.getElementById("revealContainer");
+const instruction = document.getElementById("scratchInstruction");
+const revealButton = document.getElementById("revealAll");
+
+/* Separate canvas preserves scratch marks when resized. */
+const scratchMask = document.createElement("canvas");
+const maskCtx = scratchMask.getContext("2d");
+
+let isScratching = false;
+let hasScratched = false;
+let fullyRevealed = false;
+
+function drawCurtain() {
+  const rect = container.getBoundingClientRect();
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  if (!rect.width || !rect.height) return;
+
+  const oldMask = document.createElement("canvas");
+  oldMask.width = scratchMask.width;
+  oldMask.height = scratchMask.height;
+
+  if (scratchMask.width && scratchMask.height) {
+    oldMask.getContext("2d").drawImage(scratchMask, 0, 0);
+  }
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  scratchMask.width = rect.width * ratio;
+  scratchMask.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  maskCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  if (fullyRevealed) {
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    instruction.style.display = "none";
+    return;
+  }
+
+  const gradient = ctx.createLinearGradient(0, 0, rect.width, 0);
+
+  gradient.addColorStop(0, "#a51f39");
+  gradient.addColorStop(0.2, "#d62f50");
+  gradient.addColorStop(0.5, "#ed6b7d");
+  gradient.addColorStop(0.8, "#c52c4b");
+  gradient.addColorStop(1, "#8f1c35");
+
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  /* Curtain folds */
+  for (let x = 0; x < rect.width; x += 35) {
+    const fold = ctx.createLinearGradient(x, 0, x + 35, 0);
+
+    fold.addColorStop(0, "rgba(80,0,20,0.25)");
+    fold.addColorStop(0.5, "rgba(255,180,190,0.16)");
+    fold.addColorStop(1, "rgba(80,0,20,0.3)");
+
+    ctx.fillStyle = fold;
+    ctx.fillRect(x, 0, 35, rect.height);
+  }
+
+  /* Curtain top */
+  ctx.fillStyle = "#f4b8bd";
+  ctx.fillRect(0, 0, rect.width, 13);
+
+  /* Restore previous scratches after resizing */
+  if (oldMask.width && oldMask.height) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.drawImage(
+      oldMask,
+      0, 0, oldMask.width, oldMask.height,
+      0, 0, rect.width * ratio, rect.height * ratio
+    );
+  }
+
+  ctx.globalCompositeOperation = "source-over";
+
+  instruction.style.display = hasScratched ? "none" : "block";
+}
+
+function scratch(x, y) {
+  if (fullyRevealed) return;
+
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath();
+  ctx.arc(x, y, 32, 0, Math.PI * 2);
+  ctx.fill();
+
+  /* Save the scratched area for resizing */
+  maskCtx.globalCompositeOperation = "source-over";
+  maskCtx.fillStyle = "#fff";
+  maskCtx.beginPath();
+  maskCtx.arc(x, y, 32, 0, Math.PI * 2);
+  maskCtx.fill();
+
+  if (!hasScratched) {
+    hasScratched = true;
+    instruction.style.display = "none";
+  }
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  if (fullyRevealed) return;
+
+  isScratching = true;
+  canvas.setPointerCapture(event.pointerId);
+
+  const rect = canvas.getBoundingClientRect();
+  scratch(event.clientX - rect.left, event.clientY - rect.top);
+});
+
+canvas.addEventListener("pointermove", (event) => {
+  if (!isScratching || fullyRevealed) return;
+
+  const rect = canvas.getBoundingClientRect();
+  scratch(event.clientX - rect.left, event.clientY - rect.top);
+});
+
+canvas.addEventListener("pointerup", () => {
+  isScratching = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+  isScratching = false;
+});
+
+revealButton.addEventListener("click", () => {
+  fullyRevealed = true;
+  isScratching = false;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  maskCtx.clearRect(0, 0, scratchMask.width, scratchMask.height);
+
+  instruction.style.display = "none";
+});
+
+window.addEventListener("resize", drawCurtain);
+
+drawCurtain();
+</script>
+
 </body>
 </html>

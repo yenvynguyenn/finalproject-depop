@@ -34,8 +34,6 @@ section{padding:2.5rem 0 1rem;border-top:1px solid var(--line)}
 .stat b{display:block;font:800 2.4rem/1 var(--head)}
 .stat span{font-size:.98rem;color:var(--mute)}
 ul{padding-left:1.2rem}li{margin:.35rem 0}
-.clip{border:2px dashed var(--mute);border-radius:.4rem;padding:1.4rem;margin:1.5rem 0;color:var(--mute);font-size:1rem;background:var(--paper)}
-.clip b{font-family:var(--head);color:var(--ink)}
 .note{background:var(--note);color:var(--noteink);padding:.9rem 1.1rem;border-radius:.3rem;font-size:1rem;margin:1.2rem 0}
 .wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;min-width:30rem}
@@ -47,7 +45,7 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#top">Start</a><a href="#how">How it works</a><a href="#business">Business model</a><a href="#culture">Cultural impact</a><a href="#proposal">Proposal for change</a><a href="#sources">Sources</a></nav>
+<nav aria-label="Sections"><a href="#top">Start</a><a href="#context">Depop in context</a><a href="#how">How it works</a><a href="#business">Business model</a><a href="#culture">Cultural impact</a><a href="#proposal">Proposal for change</a><a href="#sources">Sources</a></nav>
 <main id="top">
 <div class="hero"><div class="tag">
 <h1>How does Depop know what you like?</h1>
@@ -60,6 +58,26 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <div class="stat"><b>42%</b><span>of Gen Z secondhand buyers did so in the past year to find unique items (same poll).</span></div>
 </div>
 <p>If people come to Depop for something one of a kind, what happens when a system learns from clicks, saves, and purchases, and sellers can pay to be seen? This site follows that question through three lenses: policy and design, business pressures, and cultural norms.</p>
+
+<section id="context">
+<h2>Depop in context</h2>
+<p class="lens">Background</p>
+<p>Depop was founded in 2011 by Simon Beckerman at H-Farm, a technology incubator near Venice, Italy. The idea grew out of PIG, a fashion and culture magazine he co-founded: a way for readers to buy products they found through editorial content. It became a mobile-first, highly visual marketplace where people list, style, promote, and sell their own items directly to each other. London became its operating base, with later offices in Milan and New York.</p>
+<h3>Timeline</h3>
+<ul>
+<li><b>2011:</b> Depop is founded in Italy.</li>
+<li><b>2021:</b> Etsy buys Depop for about $1.625 billion, at the peak of pandemic-era resale valuations.</li>
+<li><b>After the Etsy deal:</b> Depop introduces Boosted Listings, with an 8% fee charged only when a boosted item sells.</li>
+<li><b>July 15, 2024:</b> new US and UK listings carry no Depop selling fee.</li>
+<li><b>February 18, 2026:</b> Etsy agrees to sell Depop to eBay for $1.2 billion in cash.</li>
+<li><b>March 23, 2026:</b> an updated Boosted Listings Policy takes effect, with a 12% boosting fee for new US and UK listings.</li>
+<li><b>July 30, 2026:</b> eBay completes the purchase after regulatory approvals. With adjustments and interest, Etsy received about $1.4 billion. Depop keeps its brand and platform, and Peter Semple remains CEO.</li>
+</ul>
+<h3>Scale and audience</h3>
+<p>As of December 31, 2025, Depop reported seven million active buyers, nearly 90% of them under 34, and more than three million active sellers. It generated about $1 billion in gross merchandise sales in 2025, and its US sales grew nearly 60% year over year. Its main rival Vinted reported 2025 sales of 10.8 billion euros, up 47%, and entered the US in January 2026, competing for the same Gen Z sellers.</p>
+<h3>Why ownership matters to this autopsy</h3>
+<p>Depop has changed owners twice in five years. Etsy bought it near the market peak and sold it for less than it paid, and eBay now owns it. Each owner needs the platform to earn money, and boosting is one of the few seller-side revenue tools after the selling fee was removed. This is an interpretation, not a proven cause of any fee change, so present it as a question for your analysis.</p>
+</section>
 
 <section id="how">
 <h2>How it works</h2>
@@ -78,7 +96,14 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <p>Recommendations on the homepage, in search, and in “You Might Also Like” are built from what you view, like, add to bag, and buy. Depop says the more you buy, the more it leans on your past purchases rather than the preferences you set at sign-up.</p>
 <h3>Boosted listings are a separate lane</h3>
 <p>Depop says boosted listings are ranked separately from organic ones, sorting does not change the order of boosted tiles, and boosting is the only way to pay for a higher ranking. Top Seller or verified status does not affect ranking. Boosted tiles carry a label or icon.</p>
-<div class="clip"><b>Embedded clip 1 (add yours):</b> a screen recording of your own feed changing after you like or save a few items of one style. Replace this box with your video or embed.</div>
+<h3>Stated intentions versus what to test</h3>
+<div class="wrap"><table>
+<tr><th>What Depop says</th><th>How you could test it</th></tr>
+<tr><td>Its systems personalize your experience to help you discover items you’ll love.</td><td>Like one style for several days and record how the homepage and “You Might Also Like” change.</td></tr>
+<tr><td>Only a small proportion of search results are boosted (launch post).</td><td>Count boosted tiles on several results pages for the same search.</td></tr>
+<tr><td>Boosting is the only way to buy a higher ranking.</td><td>Search the same term sorted by relevance and note where boosted tiles sit.</td></tr>
+<tr><td>Boosting does not oblige Depop to show a listing for any particular search.</td><td>Ask sellers whether boosting changed their views or sales.</td></tr>
+</table></div>
 <div class="note">Gap to investigate: Depop does not say whether views on boosted tiles count toward the popularity score that helps organic ranking.</div>
 </section>
 
@@ -100,6 +125,14 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <tr><th>Seller receives</th><td>$41.90</td></tr>
 </table></div>
 <p>The “no sale, no fee” design makes boosting look risk-free. The business question is whether a platform with no selling fee has a growing incentive to make paid visibility feel necessary. Treat this as your argument, not a finding, and support it with interviews.</p>
+<h3>Who pays whom</h3>
+<ul>
+<li><b>Sellers</b> pay processing, and optionally a boosting fee on boosted sales.</li>
+<li><b>Buyers</b> pay a marketplace fee in the US and UK, which moves part of the platform’s cost from sellers to buyers.</li>
+<li><b>The owner</b> (now eBay) earns from both fees and from Depop’s growth. eBay says fashion is a category worth more than $10 billion in annual sales for the company.</li>
+</ul>
+<h3>Competitive pressure</h3>
+<p>Depop competes with Vinted, Poshmark, and eBay’s own fashion listings. A platform that removed its selling fee to attract sellers still has to fund growth, protection, and support, so optional advertising can matter more over time. Whether eBay’s ownership changes Depop’s ad products is an open question to watch, and one reason to cite the access date for every fee page.</p>
 </section>
 
 <section id="culture">
@@ -111,7 +144,8 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li><b>Popularity can compound.</b> Views, likes, and adds to bag raise ranking, and ranking brings more views. Whether boosting feeds this loop is unknown.</li>
 <li><b>Search rewards shared keywords.</b> Listings are matched on the words in titles, descriptions, and tags, so discovery depends on what buyers type and sellers write.</li>
 </ul>
-<div class="clip"><b>Embedded clip 2 (add yours):</b> a short interview clip with a seller or buyer about how they search, tag, or decide whether to boost.</div>
+<h3>Who is on the platform</h3>
+<p>With nearly 90% of buyers under 34, Depop’s discovery systems mostly shape what one generation sees. The Harris Poll found that 79% of Gen Z shoppers who buy fashion for themselves agree vintage clothing is trendy, so what the algorithm surfaces can feed back into what counts as a trend. Depop’s own help article also says new users are shown items based mostly on their sign-up preferences, which means a first impression of “Depop style” depends on a few early choices.</p>
 <div class="note">Not yet supported by evidence: that sellers feel pressured to pay for visibility, and that buyers are frustrated by repeated promoted listings. Test both through interviews or a short poll before stating them as findings.</div>
 <h3>Connecting course readings</h3>
 <table class="wrap" style="min-width:0">
@@ -151,8 +185,11 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/360001791127">Depop Help Centre: Seller fees and charges</a></li>
 <li><a href="https://blog.depop.com/articles/boosted-listings-on-depop">Depop blog: Boosted Listings on Depop (launch post)</a></li>
 <li><a href="https://partnerapi.depop.com/api-docs/concepts/boosting/">Depop Partner API: Boosting</a></li>
+<li><a href="https://techcrunch.com/2026/02/18/etsy-sells-secondhand-clothing-marketplace-depop-to-ebay-for-1-2b/">TechCrunch: Etsy sells Depop to eBay for $1.2B (February 2026)</a></li>
+<li><a href="https://news.depop.com/ebay-completes-acquisition-of-depop/">Depop newsroom: eBay completes acquisition of Depop (July 30, 2026)</a></li>
+<li><a href="https://fashionunited.com/news/business/ebay-completes-1-4-billion-dollar-depop-acquisition/2026073073828">FashionUnited: eBay completes $1.4 billion Depop acquisition</a></li>
+<li><a href="https://www.retailgazette.co.uk/blog/2026/07/depop-1-2bn-platform/">Retail Gazette: Depop, from tech incubator to $1.2bn platform</a></li>
 <li><a href="https://theharrispoll.com/?p=18297">The Harris Poll: Gen Z and secondhand clothing (Feb 2024 poll)</a></li>
-<li>Your own screen recordings and interviews (add dates and participants)</li>
 <li>Jin; Lobato; Wynn-Williams (add full citations from your syllabus)</li>
 </ul>
 <p>Fee rates and policies change. Check each page again and note the date you accessed it.</p>

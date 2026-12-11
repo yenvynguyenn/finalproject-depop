@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,48 +7,249 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#eceaf4;--paper:#fbfaff;--ink:#1c1b2e;--mute:#575470;--red:#d62f3a;--line:#c9c6dc;--note:#fff3d6;--noteink:#5a4300;
---head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Newsreader",Georgia,"Times New Roman",serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131f;--paper:#1d1c2c;--ink:#ecebf5;--mute:#a9a6c4;--red:#ff6670;--line:#37354f;--note:#3a3016;--noteink:#f3dca0}}
-:root[data-theme="dark"]{--bg:#14131f;--paper:#1d1c2c;--ink:#ecebf5;--mute:#a9a6c4;--red:#ff6670;--line:#37354f;--note:#3a3016;--noteink:#f3dca0}
-html{scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+:root{
+--bg:#eceaf4;
+--paper:#fbfaff;
+--ink:#1c1b2e;
+--mute:#575470;
+--red:#d62f3a;
+--line:#c9c6dc;
+--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+--body:"Newsreader",Georgia,"Times New Roman",serif;
+box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:#14131f;
+--paper:#1d1c2c;
+--ink:#ecebf5;
+--mute:#a9a6c4;
+--red:#ff6670;
+--line:#37354f;
+}
+}
+
+:root[data-theme="dark"]{
+--bg:#14131f;
+--paper:#1d1c2c;
+--ink:#ecebf5;
+--mute:#a9a6c4;
+--red:#ff6670;
+--line:#37354f;
+}
+
+html{
+scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px));
+scroll-behavior:smooth
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.65 var(--body)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:1.25rem;padding:.8rem 1.25rem;overflow-x:auto;font:600 .95rem var(--head)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-nav a{color:var(--ink);text-decoration:none;white-space:nowrap}nav a:hover,nav a:focus-visible{color:var(--red);outline:none;text-decoration:underline}
-main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
-.hero{padding:3rem 0 2rem;display:flex;justify-content:center}
-.tag{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:.5rem .5rem .5rem 2.5rem;padding:3.2rem 1.6rem 1.6rem;max-width:34rem;transform:rotate(-1.2deg)}
-.tag::before{content:"";position:absolute;top:1rem;left:1.1rem;width:1.1rem;height:1.1rem;border:2px solid var(--ink);border-radius:50%;background:var(--bg)}
-.tag::after{content:"";position:absolute;top:1.55rem;left:2.2rem;width:9rem;border-top:2px dashed var(--red)}
-h1{font:800 clamp(2rem,6vw,3rem)/1.05 var(--head);margin:0 0 1rem;letter-spacing:-.02em}
-.tag p{margin:.4rem 0;color:var(--mute);font-size:1.05rem}
-h2{font:800 clamp(1.6rem,4.5vw,2.2rem)/1.1 var(--head);margin:0 0 .4rem;letter-spacing:-.01em}
-h3{font:700 1.1rem var(--head);margin:1.6rem 0 .3rem}
-section{padding:2.5rem 0 1rem;border-top:1px solid var(--line)}
-.lens{font:500 .95rem var(--head);color:var(--red);margin:0 0 1rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
-.stat{border-left:4px solid var(--red);padding-left:.9rem}
-.stat b{display:block;font:800 2.4rem/1 var(--head)}
-.stat span{font-size:.98rem;color:var(--mute)}
-ul{padding-left:1.2rem}li{margin:.35rem 0}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:1.15rem/1.65 var(--body)
+}
+
+nav{
+position:sticky;
+top:env(safe-area-inset-top,0px);
+z-index:5;
+background:var(--bg);
+border-bottom:1px solid var(--line);
+display:flex;
+gap:1.25rem;
+padding:.8rem 1.25rem;
+overflow-x:auto;
+font:600 .95rem var(--head)
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0 0 auto;
+height:env(safe-area-inset-top,0px);
+background:var(--bg);
+z-index:10
+}
+
+nav a{
+color:var(--ink);
+text-decoration:none;
+white-space:nowrap
+}
+
+nav a:hover,nav a:focus-visible{
+color:var(--red);
+outline:none;
+text-decoration:underline
+}
+
+main{
+max-width:46rem;
+margin:0 auto;
+padding:0 1.25rem 4rem
+}
+
+.hero{
+padding:3rem 0 2rem;
+display:flex;
+justify-content:center
+}
+
+.tag{
+position:relative;
+background:var(--paper);
+border:2px solid var(--ink);
+border-radius:.5rem .5rem .5rem 2.5rem;
+padding:3.2rem 1.6rem 1.6rem;
+max-width:34rem;
+transform:rotate(-1.2deg)
+}
+
+.tag::before{
+content:"";
+position:absolute;
+top:1rem;
+left:1.1rem;
+width:1.1rem;
+height:1.1rem;
+border:2px solid var(--ink);
+border-radius:50%;
+background:var(--bg)
+}
+
+.tag::after{
+content:"";
+position:absolute;
+top:1.55rem;
+left:2.2rem;
+width:9rem;
+border-top:2px dashed var(--red)
+}
+
+h1{
+font:800 clamp(2rem,6vw,3rem)/1.05 var(--head);
+margin:0 0 1rem;
+letter-spacing:-.02em
+}
+
+.tag p{
+margin:.4rem 0;
+color:var(--mute);
+font-size:1.05rem
+}
+
+h2{
+font:800 clamp(1.6rem,4.5vw,2.2rem)/1.1 var(--head);
+margin:0 0 .4rem;
+letter-spacing:-.01em
+}
+
+h3{
+font:700 1.1rem var(--head);
+margin:1.6rem 0 .3rem
+}
+
+section{
+padding:2.5rem 0 1rem;
+border-top:1px solid var(--line)
+}
+
+.lens{
+font:500 .95rem var(--head);
+color:var(--red);
+margin:0 0 1rem
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:1rem;
+margin:1rem 0
+}
+
+.stat{
+border-left:4px solid var(--red);
+padding-left:.9rem
+}
+
+.stat b{
+display:block;
+font:800 2.4rem/1 var(--head)
+}
+
+.stat span{
+font-size:.98rem;
+color:var(--mute)
+}
+
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+
 .wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:1rem;min-width:30rem}
-th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--head)}
+
+table{
+border-collapse:collapse;
+width:100%;
+font-size:1rem;
+min-width:30rem
+}
+
+th,td{
+text-align:left;
+padding:.55rem .6rem;
+border-bottom:1px solid var(--line);
+vertical-align:top
+}
+
+th{font-family:var(--head)}
 a{color:var(--red)}
-.callout{border:1px solid var(--line);background:var(--paper);padding:1rem 1.1rem;border-radius:.5rem;margin:1.2rem 0}
-.question{font:700 1.05rem var(--head);border-left:4px solid var(--red);padding:.35rem 0 .35rem .9rem;margin:1.2rem 0}
-.small{font-size:.98rem;color:var(--mute)}
-footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
-@media (max-width:30rem){.stats{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.callout{
+border:1px solid var(--line);
+background:var(--paper);
+padding:1rem 1.1rem;
+border-radius:.5rem;
+margin:1.2rem 0
+}
+
+.question{
+font:700 1.05rem var(--head);
+border-left:4px solid var(--red);
+padding:.35rem 0 .35rem .9rem;
+margin:1.2rem 0
+}
+
+.small{
+font-size:.98rem;
+color:var(--mute)
+}
+
+footer{
+font-size:.95rem;
+color:var(--mute);
+padding:2rem 0
+}
+
+@media (max-width:30rem){
+.stats{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
 </style>
 </head>
 
 <body>
+
 <nav aria-label="Sections">
 <a href="#top">Start</a>
 <a href="#context">Depop in context</a>
@@ -62,6 +264,7 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 </nav>
 
 <main id="top">
+
 <div class="hero">
 <div class="tag">
 <h1>How does Depop know what you like?</h1>
@@ -75,6 +278,7 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <b>63%</b>
 <span>of Gen Z say they have bought clothing or accessories secondhand, versus 47% of U.S. adults (Harris Poll, Feb 2024).</span>
 </div>
+
 <div class="stat">
 <b>42%</b>
 <span>of Gen Z secondhand buyers did so in the past year to find unique items (same poll).</span>
@@ -278,18 +482,31 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li>Do you think boosting gives some sellers an advantage?</li>
 </ul>
 
-<p class="small"><b>Research note:</b> Add the number of people interviewed, their actual responses, and the screenshots you collected. Only describe interviews and observations that you have actually completed.</p>
+<h3>Seller interview finding</h3>
+<div class="callout">
 
-<h3>Findings to add after collecting evidence</h3>
+<p><b>Seller Feedback</b></p>
+<p>The seller enjoys using Depop and likes how the platform is organized. However, they wish there were more ways to increase the visibility of their listings without having to pay for promotion. They feel that boosting listings is not worth the extra cost.</p>
+
+<h3>Key Insight</h3>
+<p>This shows that sellers can enjoy using Depop while still feeling frustrated with the cost of gaining visibility. Paid boosting may create an additional challenge for sellers who want their listings to reach more potential buyers.</p>
+
+<h3>Connection to Business Pressures</h3>
+<p>Depop earns boosting fees from qualifying sales. From the seller's perspective, paying for extra visibility may not feel worthwhile, especially when they would prefer more opportunities to reach buyers without spending additional money.</p>
+
+</div>
+
+<p class="small"><b>Research note:</b> This section represents one seller interview. It is an individual perspective, not a claim about all Depop sellers.</p>
+
+<h3>Research findings</h3>
 <div class="wrap">
 <table>
-<tr><th>Evidence</th><th>What I observed</th></tr>
-<tr><td>Number of buyers interviewed</td><td>[Add number]</td></tr>
-<tr><td>Number of sellers interviewed</td><td>[Add number]</td></tr>
-<tr><td>Most common buyer response</td><td>[Add actual response]</td></tr>
-<tr><td>Most common seller response</td><td>[Add actual response]</td></tr>
-<tr><td>Boosted listings counted</td><td>[Add count and search term]</td></tr>
-<tr><td>Recommendation changes</td><td>[Add what changed, if anything]</td></tr>
+<tr><th>Evidence</th><th>What I found</th></tr>
+<tr><td>Number of buyers interviewed</td><td>[Add number, or state none]</td></tr>
+<tr><td>Number of sellers interviewed</td><td>1</td></tr>
+<tr><td>Seller's response</td><td>Enjoys Depop's organization but feels paid boosting is not worth the extra cost.</td></tr>
+<tr><td>Boosted listings counted</td><td>[Add count and search term, if observed]</td></tr>
+<tr><td>Recommendation changes</td><td>[Add what changed, if observed]</td></tr>
 </table>
 </div>
 </section>

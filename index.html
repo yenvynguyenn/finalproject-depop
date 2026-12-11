@@ -39,30 +39,66 @@ ul{padding-left:1.2rem}li{margin:.35rem 0}
 table{border-collapse:collapse;width:100%;font-size:1rem;min-width:30rem}
 th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--head)}
 a{color:var(--red)}
+.callout{border:1px solid var(--line);background:var(--paper);padding:1rem 1.1rem;border-radius:.5rem;margin:1.2rem 0}
+.question{font:700 1.05rem var(--head);border-left:4px solid var(--red);padding:.35rem 0 .35rem .9rem;margin:1.2rem 0}
+.small{font-size:.98rem;color:var(--mute)}
 footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 @media (max-width:30rem){.stats{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
+
 <body>
-<nav aria-label="Sections"><a href="#top">Start</a><a href="#context">Depop in context</a><a href="#how">How it works</a><a href="#business">Business model</a><a href="#culture">Cultural impact</a><a href="#proposal">Proposal for change</a><a href="#sources">Sources</a></nav>
+
+<nav aria-label="Sections">
+<a href="#top">Start</a>
+<a href="#context">Depop in context</a>
+<a href="#how">How it works</a>
+<a href="#business">Business model</a>
+<a href="#culture">Cultural impact</a>
+<a href="#research">Primary research</a>
+<a href="#connections">Three lenses</a>
+<a href="#proposal">Proposal for change</a>
+<a href="#conclusion">Conclusion</a>
+<a href="#sources">Sources</a>
+</nav>
+
 <main id="top">
-<div class="hero"><div class="tag">
+
+<div class="hero">
+<div class="tag">
 <h1>How does Depop know what you like?</h1>
 <p>A platform autopsy of Depop’s visibility system: how organic ranking, personal recommendations, and paid Boosted Listings decide which items you see.</p>
 <p>Media Analyst project &middot; Platform Autopsy</p>
-</div></div>
+</div>
+</div>
 
 <div class="stats">
-<div class="stat"><b>63%</b><span>of Gen Z say they have bought clothing or accessories secondhand, versus 47% of U.S. adults (Harris Poll, Feb 2024).</span></div>
-<div class="stat"><b>42%</b><span>of Gen Z secondhand buyers did so in the past year to find unique items (same poll).</span></div>
+<div class="stat">
+<b>63%</b>
+<span>of Gen Z say they have bought clothing or accessories secondhand, versus 47% of U.S. adults (Harris Poll, Feb 2024).</span>
 </div>
+<div class="stat">
+<b>42%</b>
+<span>of Gen Z secondhand buyers did so in the past year to find unique items (same poll).</span>
+</div>
+</div>
+
 <p>If people come to Depop for something one of a kind, what happens when a system learns from clicks, saves, and purchases, and sellers can pay to be seen? This site follows that question through three lenses: policy and design, business pressures, and cultural norms.</p>
+
+<div class="callout">
+<b>Central argument</b>
+<p>Depop's recommendation and ranking systems help buyers find products, but they also shape which listings receive attention. User activity, popularity, location, and paid Boosted Listings all influence visibility. This can affect sellers' opportunities and the fashion trends users encounter.</p>
+</div>
+
+<p>The project focuses on one feature-level topic: Depop's visibility system, including organic search ranking, personalized recommendations, and paid Boosted Listings. It does not attempt to explain every part of the platform.</p>
 
 <section id="context">
 <h2>Depop in context</h2>
 <p class="lens">Background</p>
+
 <p>Depop was founded in 2011 by Simon Beckerman at H-Farm, a technology incubator near Venice, Italy. The idea grew out of PIG, a fashion and culture magazine he co-founded: a way for readers to buy products they found through editorial content. It became a mobile-first, highly visual marketplace where people list, style, promote, and sell their own items directly to each other. London became its operating base, with later offices in Milan and New York.</p>
+
 <h3>Timeline</h3>
 <ul>
 <li><b>2011:</b> Depop is founded in Italy.</li>
@@ -73,8 +109,10 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li><b>March 23, 2026:</b> an updated Boosted Listings Policy takes effect, with a 12% boosting fee for new US and UK listings.</li>
 <li><b>July 30, 2026:</b> eBay completes the purchase after regulatory approvals. With adjustments and interest, Etsy received about $1.4 billion. Depop keeps its brand and platform, and Peter Semple remains CEO.</li>
 </ul>
+
 <h3>Scale and audience</h3>
 <p>As of December 31, 2025, Depop reported seven million active buyers, nearly 90% of them under 34, and more than three million active sellers. It generated about $1 billion in gross merchandise sales in 2025, and its US sales grew nearly 60% year over year. Its main rival Vinted reported 2025 sales of 10.8 billion euros, up 47%, and entered the US in January 2026, competing for the same Gen Z sellers.</p>
+
 <h3>Why ownership matters</h3>
 <p>Depop has changed owners twice in five years. Etsy bought it near the market peak and sold it for less than it paid, and eBay now owns it. Each owner needs the platform to earn money, and boosting is one of the few seller-side revenue tools after the selling fee was removed. This site treats that as a question rather than a proven cause: did ownership pressure shape Depop’s fee changes?</p>
 </section>
@@ -82,7 +120,9 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <section id="how">
 <h2>How it works</h2>
 <p class="lens">Lens 1: Policy &amp; design</p>
+
 <p>Depop publishes a help article on how its search and recommendation systems work. When you search and sort by relevance, listings are ranked using these factors:</p>
+
 <ul>
 <li>How well the listing matches your search terms (description, brand, category, color)</li>
 <li>Popularity: views, likes, and adds to bag</li>
@@ -93,23 +133,43 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li>Whether the listing is boosted</li>
 <li>Whether the listing and seller follow platform policies</li>
 </ul>
+
 <p>Recommendations on the homepage, in search, and in “You Might Also Like” are built from what you view, like, add to bag, and buy. Depop says the more you buy, the more it leans on your past purchases rather than the preferences you set at sign-up.</p>
+
+<p>For example, someone who searches for Y2K clothing, likes vintage tops, and saves low-rise jeans may start seeing more listings with similar styles. This can make shopping feel more personal and convenient. At the same time, it raises a question: does personalization help users discover new styles, or does it mostly show them more of what they already like?</p>
+
+<ul>
+<li>Personalized feeds can make relevant products easier to find.</li>
+<li>Repeated recommendations may reduce exposure to unfamiliar styles.</li>
+<li>Search depends partly on the words buyers enter and sellers use in titles and descriptions.</li>
+</ul>
+
 <h3>Boosted listings are a separate lane</h3>
 <p>Depop says boosted listings are ranked separately from organic ones, sorting does not change the order of boosted tiles, and boosting is the only way to pay for a higher ranking. Top Seller or verified status does not affect ranking. Boosted tiles carry a label or icon.</p>
+
 <h3>What Depop says, and what to look for</h3>
-<div class="wrap"><table>
+<div class="wrap">
+<table>
 <tr><th>What Depop says</th><th>What to look for</th></tr>
 <tr><td>Its systems personalize your experience to help you discover items you’ll love.</td><td>How the homepage and “You Might Also Like” change after liking one style for several days.</td></tr>
 <tr><td>Only a small proportion of search results are boosted (launch post).</td><td>How many boosted tiles appear on a results page for the same search.</td></tr>
 <tr><td>Boosting is the only way to buy a higher ranking.</td><td>Where boosted tiles sit when a term is sorted by relevance.</td></tr>
 <tr><td>Boosting does not oblige Depop to show a listing for any particular search.</td><td>Whether sellers see more views or sales after boosting.</td></tr>
-</table></div>
-<div class="note">Open question: Depop does not say whether views on boosted tiles count toward the popularity score that helps organic ranking.</div>
+</table>
+</div>
+
+<div class="note">Open question: Depop does not say whether views on boosted tiles count toward the popularity score that helps organic ranking. Treat this as an unanswered question, not a confirmed feedback loop.</div>
+
+<h3>What this means for buyers</h3>
+<p>Users still choose what to search for, click, and purchase, but the platform helps organize the options they encounter. A search for a familiar aesthetic may return products that match the keywords and ranking signals, while recommendations may reflect earlier interactions. The design therefore shapes discovery without completely determining it.</p>
+
+<div class="question">Does Depop help users discover new styles, or does it mainly reinforce the styles they already interact with?</div>
 </section>
 
 <section id="business">
 <h2>The business model</h2>
 <p class="lens">Lens 2: Business pressures &amp; infrastructure</p>
+
 <ul>
 <li>For US and UK listings created after July 15, 2024, Depop charges no selling fee. Sellers pay payment processing (US: 3.3% + $0.45), and buyers pay a marketplace fee.</li>
 <li>Boosting is optional and has no upfront cost. The seller pays a boosting fee only when a qualifying sale happens: the buyer interacted with the boosted listing and bought within 28 days.</li>
@@ -117,20 +177,38 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li>The fee applies to the item price (excluding taxes), plus shipping if the seller does not use a Depop label. If the sale is refunded, the fees are refunded too.</li>
 <li>Depop’s policy says boosting does not oblige it to show a listing for any particular search, or at all.</li>
 </ul>
-<div class="wrap"><table>
+
+<div class="wrap">
+<table>
 <caption style="text-align:left;font:700 1rem var(--head);padding:.4rem 0">Worked example: a $50 US sale with a Depop shipping label</caption>
 <tr><th>Item price</th><td>$50.00</td></tr>
 <tr><th>Boosting fee (12%)</th><td>$6.00</td></tr>
 <tr><th>Processing (3.3% + $0.45)</th><td>$2.10</td></tr>
 <tr><th>Seller receives</th><td>$41.90</td></tr>
-</table></div>
-<p>The “no sale, no fee” design makes boosting look risk-free. The central question is whether a platform with no selling fee has a growing incentive to make paid visibility feel necessary. The evidence here shows how the fee works, not how sellers feel about it.</p>
+</table>
+</div>
+
+<p>The “no sale, no fee” design makes boosting look lower-risk because sellers do not pay an upfront fee. The central question is whether a platform with no selling fee has an incentive to make paid visibility an important seller-side revenue tool. The evidence here shows how the fee works, not how sellers feel about it.</p>
+
+<h3>Who may benefit, and who may face a disadvantage?</h3>
+<p>Boosting gives sellers an additional way to reach buyers, but the fee reduces the amount they keep from a qualifying sale. Sellers with enough margin may be more comfortable using the feature than sellers who need to keep every dollar from a sale. This is a possible difference in opportunity, not proof that every seller feels pressured to boost.</p>
+
+<ul>
+<li>Boosting can provide additional exposure, but does not guarantee a sale.</li>
+<li>Smaller sellers may have less room in their budgets for promotion.</li>
+<li>Buyers may encounter a mix of organic and paid placements.</li>
+<li>Depop benefits from the fee when a qualifying boosted sale occurs.</li>
+</ul>
+
+<div class="question">If organic ranking determines visibility and paid boosting offers another route to a higher ranking, how equal are sellers' opportunities to be seen?</div>
+
 <h3>Who pays whom</h3>
 <ul>
 <li><b>Sellers</b> pay processing, and optionally a boosting fee on boosted sales.</li>
 <li><b>Buyers</b> pay a marketplace fee in the US and UK, which moves part of the platform’s cost from sellers to buyers.</li>
 <li><b>The owner</b> (now eBay) earns from both fees and from Depop’s growth. eBay says fashion is a category worth more than $10 billion in annual sales for the company.</li>
 </ul>
+
 <h3>Competitive pressure</h3>
 <p>Depop competes with Vinted, Poshmark, and eBay’s own fashion listings. A platform that removed its selling fee to attract sellers still has to fund growth, protection, and support, so optional advertising can matter more over time. Whether eBay’s ownership changes Depop’s ad products is an open question.</p>
 </section>
@@ -138,47 +216,156 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <section id="culture">
 <h2>Cultural impact</h2>
 <p class="lens">Lens 3: Cultural norms &amp; usage</p>
+
 <ul>
 <li><b>Local by default.</b> Depop mainly shows listings from the country set in your preferences, so the same search can look different in different places.</li>
 <li><b>Feeds adapt to behavior.</b> Because recommendations follow what you view and buy, they may narrow over time. This is a hypothesis, not a confirmed effect.</li>
 <li><b>Popularity can compound.</b> Views, likes, and adds to bag raise ranking, and ranking brings more views. Whether boosting feeds this loop is unknown.</li>
 <li><b>Search rewards shared keywords.</b> Listings are matched on the words in titles, descriptions, and tags, so discovery depends on what buyers type and sellers write.</li>
+<li><b>Sellers adapt to the marketplace.</b> Sellers may use accurate trend-related words such as “Y2K,” “vintage,” or “coquette” when those terms genuinely describe an item, helping buyers find it.</li>
 </ul>
+
 <h3>Who is on the platform</h3>
-<p>With nearly 90% of buyers under 34, Depop’s discovery systems mostly shape what one generation sees. The Harris Poll found that 79% of Gen Z shoppers who buy fashion for themselves agree vintage clothing is trendy, so what the algorithm surfaces can feed back into what counts as a trend. Depop’s own help article also says new users are shown items based mostly on their sign-up preferences, which means a first impression of “Depop style” depends on a few early choices.</p>
+<p>With nearly 90% of buyers under 34, Depop’s discovery systems mostly shape what one generation sees. The Harris Poll found that 79% of Gen Z shoppers who buy fashion for themselves agree vintage clothing is trendy, so what the platform surfaces may contribute to what users notice and discuss as a trend. Depop’s own help article also says new users are shown items based mostly on their sign-up preferences, which means a first impression of “Depop style” can depend on a few early choices.</p>
+
+<p>For example, a buyer interested in Y2K fashion may repeatedly encounter low-rise jeans, baby tees, and vintage accessories. Another buyer who searches for gorpcore may encounter outdoor-inspired clothing instead. The platform does not create these aesthetics on its own, but its recommendations and search rankings can influence which examples of each style are easy to find.</p>
+
+<p>Location also matters. Because Depop mainly shows listings from the country selected in a user's preferences, two users searching the same term may not see identical sellers or products. This is one way a global marketplace can still provide locally shaped shopping experiences.</p>
+
 <div class="note">What this site could not confirm: Depop’s documents do not show whether sellers feel pressured to pay for visibility, or whether buyers find repeated promoted listings frustrating. Those questions need seller and buyer interviews.</div>
+
 <h3>Connecting course readings</h3>
 <table class="wrap" style="min-width:0">
 <tr><th>Reading</th><th>How it applies to Depop</th></tr>
 <tr><td>Dal Yong Jin, platform imperialism and data colonialism</td><td>Browsing, liking, and buying create data that shapes recommendations and boosts. Who owns and profits from that data?</td></tr>
 <tr><td>Ramon Lobato, global media distribution</td><td>Depop shows local listings first. Does that make it a set of national markets rather than one global one?</td></tr>
-<tr><td>Sarah Wynn-Williams, corporate power and growth</td><td>How might growth and revenue priorities shape the design of a feature described as helping you discover items you’ll love?</td></tr>
+<tr><td>Sarah Wynn-Williams, corporate power and growth</td><td>How might growth and revenue priorities shape the design of a feature described as helping you discover items you’ll love? Her account of Facebook is a framework for analyzing corporate priorities, not direct evidence about Depop’s internal motives.</td></tr>
 </table>
+</section>
+
+<section id="research">
+<h2>Primary research: what users experience</h2>
+<p class="lens">Testing the platform against its own explanations</p>
+
+<p>Depop's help pages explain how the company says its recommendation and ranking systems work. My own observations and interviews can help show how those systems appear in everyday use. This research should be collected directly rather than assumed from the policy documents.</p>
+
+<h3>Observation 1: Track personalized recommendations</h3>
+<ul>
+<li>Take a screenshot or screen recording of the homepage before interacting with listings.</li>
+<li>Search for one style, such as Y2K, and like or save several relevant products.</li>
+<li>Return to the homepage and record whether the recommendations look different.</li>
+<li>Repeat the observation on another day, if possible.</li>
+</ul>
+
+<p><b>Research question:</b> Do recommendations become more similar to the items a user interacts with?</p>
+
+<h3>Observation 2: Compare search results</h3>
+<ul>
+<li>Search the same term, such as “vintage denim,” on different accounts if available.</li>
+<li>Capture the first page of results.</li>
+<li>Mark which listings are labeled as boosted.</li>
+<li>Compare the products, sellers, and placement of boosted listings.</li>
+</ul>
+
+<p><b>Research question:</b> How much of the visible results page is paid placement, and do results differ between accounts?</p>
+
+<h3>Buyer interview questions</h3>
+<ul>
+<li>Have you noticed Depop recommending similar products after you like or save something?</li>
+<li>Do you discover new fashion trends through Depop?</li>
+<li>Do you notice when a listing is boosted?</li>
+<li>Have you ever felt like you were seeing the same products repeatedly?</li>
+</ul>
+
+<h3>Seller interview questions</h3>
+<ul>
+<li>Do you use Depop's Boosted Listings feature? Why or why not?</li>
+<li>Have you noticed a difference in views or sales after boosting?</li>
+<li>Do you change listing titles or descriptions to include relevant trending keywords?</li>
+<li>Do you think boosting gives some sellers an advantage?</li>
+</ul>
+
+<div class="note">
+<b>Research integrity:</b> Add the number of people interviewed, their actual responses, and the screenshots you collected. Do not describe these questions as completed interviews or claim results before collecting the evidence.
+</div>
+
+<h3>Findings to add after collecting evidence</h3>
+<div class="wrap">
+<table>
+<tr><th>Evidence</th><th>What I observed</th></tr>
+<tr><td>Number of buyers interviewed</td><td>[Add number]</td></tr>
+<tr><td>Number of sellers interviewed</td><td>[Add number]</td></tr>
+<tr><td>Most common buyer response</td><td>[Add actual response]</td></tr>
+<tr><td>Most common seller response</td><td>[Add actual response]</td></tr>
+<tr><td>Boosted listings counted</td><td>[Add count and search term]</td></tr>
+<tr><td>Recommendation changes</td><td>[Add what changed, if anything]</td></tr>
+</table>
+</div>
+</section>
+
+<section id="connections">
+<h2>How the three lenses connect</h2>
+<p class="lens">One system, three perspectives</p>
+
+<p>The three lenses are not separate issues. Depop's design collects user activity and ranks products. Its business model adds paid promotion to that visibility system. Those choices can then shape what buyers and sellers experience and which fashion products receive attention.</p>
+
+<div class="callout">
+<p><b>Policy &amp; design:</b> User activity, listing information, popularity, and location help determine recommendations and search rankings.</p>
+<p><b>Business pressures:</b> Boosted Listings give sellers an additional way to gain exposure and generate fees for Depop when qualifying sales happen.</p>
+<p><b>Cultural norms:</b> Recommendations, search terms, and popularity can influence which styles users encounter and which sellers have opportunities to be discovered.</p>
+<p><b>Overall:</b> Depop's visibility system connects user data, commercial interests, and fashion discovery.</p>
+</div>
+
+<p>This connection is the central argument of the project: the platform does not simply display a neutral list of secondhand items. Its design and business features help organize what becomes visible in the marketplace.</p>
 </section>
 
 <section id="proposal">
 <h2>Proposal for change</h2>
 <p class="lens">Making paid visibility measurable</p>
+
 <p><b>Proposal:</b> Depop should publish how much of a results page is paid, and state whether engagement on boosted tiles counts toward organic popularity.</p>
+
+<p>This proposal directly addresses the gap between what users can see and what the platform explains. Depop already marks boosted listings with an icon, but a label does not tell buyers how much paid placement influences the page. Sellers also cannot easily evaluate the relationship between paid exposure and organic ranking if the platform does not explain whether boosted engagement contributes to popularity signals.</p>
+
 <h3>Why</h3>
 <p>Depop already labels boosted tiles and describes its ranking factors. Two things remain unclear: how much of each page is paid, and whether paid exposure feeds the popularity signal that helps organic ranking. Depop’s launch post said only a small share of results would be boosted, but that is not a measurable commitment.</p>
+
 <h3>What it would create</h3>
 <ul>
 <li>Buyers could judge how much of what they see is advertising.</li>
 <li>Sellers could decide on boosting with clearer information.</li>
 <li>Researchers and regulators could check Depop’s claims.</li>
+<li>Buyers could better distinguish the role of advertising from organic discovery.</li>
 </ul>
+
 <h3>Possible unintended consequences</h3>
 <ul>
 <li>Sellers could game the rules once the signals are public.</li>
 <li>Depop might lose revenue if sellers boost less.</li>
 <li>A disclosed share could become a floor that Depop treats as a target.</li>
+<li>Publishing more ranking details could make it easier for some sellers to game the system.</li>
 </ul>
+</section>
+
+<section id="conclusion">
+<h2>Conclusion: how much control do we really have?</h2>
+<p class="lens">The bigger question</p>
+
+<p>Depop gives people a place to buy and sell secondhand clothing, discover different aesthetics, and find products that may not be available in traditional stores. But the experience is also shaped by recommendation algorithms, search rankings, location settings, and paid Boosted Listings.</p>
+
+<p>Through the policy and design lens, the project shows how user activity and listing information help determine what products appear. Through the business lens, Boosted Listings show how sellers can pay for additional exposure and how visibility can become part of the platform's revenue model. Through the cultural lens, these systems may influence which sellers, products, and fashion trends users encounter.</p>
+
+<p>These systems do not completely control what people buy or what becomes fashionable. Users still search, choose, and make their own decisions, while social media, communities, and wider fashion culture also shape trends. However, Depop influences the options that are easiest to discover.</p>
+
+<div class="question">Are we discovering what we genuinely like, or are we learning to like what platforms continue to show us?</div>
+
+<p>Making paid visibility more transparent would not solve every issue with recommendation algorithms, but it would give buyers, sellers, and researchers a clearer understanding of how Depop organizes attention.</p>
 </section>
 
 <section id="sources">
 <h2>Sources</h2>
 <p class="lens">Primary and course sources</p>
+
 <ul>
 <li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9422984899985">Depop Help Centre: How Depop ranks search results and recommends listings</a></li>
 <li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy">Depop Help Centre: Boosted Listings Policy (effective 23 March 2026)</a></li>
@@ -190,11 +377,19 @@ footer{font-size:.95rem;color:var(--mute);padding:2rem 0}
 <li><a href="https://fashionunited.com/news/business/ebay-completes-1-4-billion-dollar-depop-acquisition/2026073073828">FashionUnited: eBay completes $1.4 billion Depop acquisition</a></li>
 <li><a href="https://www.retailgazette.co.uk/blog/2026/07/depop-1-2bn-platform/">Retail Gazette: Depop, from tech incubator to $1.2bn platform</a></li>
 <li><a href="https://theharrispoll.com/?p=18297">The Harris Poll: Gen Z and secondhand clothing (Feb 2024 poll)</a></li>
-<li>Course readings: Dal Yong Jin; Ramon Lobato; Sarah Wynn-Williams</li>
+<li>Jin, Dal Yong. Assigned course reading on platform imperialism and data colonialism. Add the exact title, publication details, and page numbers from the syllabus.</li>
+<li>Lobato, Ramon. <i>Netflix Nations: The Geography of Digital Distribution</i> (2019), or the specific assigned Lobato reading. Cite the version assigned in class.</li>
+<li>Wynn-Williams, Sarah. <i>Careless People: A Cautionary Tale of Power, Greed, and Lost Idealism</i> (2025), or the specific assigned excerpt. Cite the version assigned in class.</li>
+<li>Fourth course reading: add the assigned author, title, publication details, and page numbers. The project rubric recommends at least four course texts for the highest category.</li>
 </ul>
-<p>Fee rates and policies were checked on December 10, 2026 and may change.</p>
+
+<p>Fee rates and policies were checked on December 10, 2026 and may change. Depop's product announcements and help pages are primary sources for what the company says its features do. They do not independently prove that boosting increases sales or that users feel pressured to pay. Those questions require user research.</p>
+
+<p class="small">Before submitting, verify every statistic and policy detail against the linked source, add the exact course-reading citations required by your instructor, and include your own primary research findings.</p>
 </section>
+
 <footer>Platform Autopsy Project &middot; Depop visibility system</footer>
+
 </main>
 </body>
 </html>
